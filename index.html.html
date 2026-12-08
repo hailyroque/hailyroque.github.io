@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haily Roque</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Base Reset
+       Clean, minimalist editorial aesthetic on a crisp white canvas
+       ========================================================================== */
+    :root {
+      --bg-color: #ffffff;
+      --surface-subtle: #fafafa;
+      --text-primary: #1a1a1a;
+      --text-secondary: #525252;
+      --text-muted: #737373;
+      --accent-color: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border-color: #e5e5e5;
+      --max-width: 780px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       Sticky Top Navigation Bar
+       ========================================================================== */
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .site-brand {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .site-brand:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    nav.top-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    nav.top-menu a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    nav.top-menu a:hover {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       Main Layout & Hero / Profile Header
+       ========================================================================== */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding-bottom: 2.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .profile-photo {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 1px solid var(--border-color);
+      flex-shrink: 0;
+      background-color: var(--surface-subtle);
+    }
+
+    .hero-details h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.92rem;
+    }
+
+    /* ==========================================================================
+       Section Typography & Spacing
+       ========================================================================== */
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+      scroll-margin-top: 4.5rem;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 1rem;
+    }
+
+    h2.section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+      text-transform: none;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Experience & Education Entries
+       ========================================================================== */
+    .entry {
+      margin-bottom: 2rem;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .entry-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-date {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-org {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 0.6rem;
+    }
+
+    .entry-meta {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    ul.clean-list {
+      list-style-type: disc;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    ul.clean-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Skills Pill List
+       ========================================================================== */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       Contact List
+       ========================================================================== */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.96rem;
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-block;
+      min-width: 5.5rem;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer.site-footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       Responsive Design
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+      }
+
+      .profile-photo {
+        width: 116px;
+        height: 116px;
+      }
+
+      nav.top-menu {
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Menu -->
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#top" class="site-brand">Haily Roque</a>
+      <nav class="top-menu" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero / Header with Photo -->
+    <div class="hero">
+      <img src="photo.jpg" alt="Haily Roque" class="profile-photo" />
+      <div class="hero-details">
+        <h1>Haily Roque</h1>
+        <div class="hero-links">
+          <a href="mailto:Haily.roque@gmail.com">Haily.roque@gmail.com</a>
+          <a href="https://linkedin.com/in/hailyroque" target="_blank" rel="noopener noreferrer">linkedin.com/in/hailyroque</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about">
+      <h2 class="section-title">About</h2>
+      <p>
+        I am a Business Administration student with years of leadership experience in customer service, operations, and team coordination. Strong foundation in cash handling, inventory management, Excel-based reporting, and event coordination. Bilingual communicator with a growing interest in analytics and operational efficiency. Seeking internship opportunities to apply analytical, organizational, and leadership skills in a professional environment.
+      </p>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <h2 class="section-title">Experience</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">Quality Assurance Intern</h3>
+          <span class="entry-date">July 2026 &ndash; Present</span>
+        </div>
+        <div class="entry-org">Arterex &mdash; Mansfield, MA</div>
+        <ul class="clean-list">
+          <li>Transfer and validate Inspection Plan (IP) data from eQMS into the ERP system to improve data accuracy and consistency.</li>
+          <li>Review quality records to ensure information is complete, accurate, and aligned across systems.</li>
+          <li>Maintain and update quality documentation supporting Quality Operations and manufacturing activities.</li>
+          <li>Collaborate with the Quality Operations Manager on documentation and process improvement initiatives.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">Operations Manager</h3>
+          <span class="entry-date">Dec 2022 &ndash; Present</span>
+        </div>
+        <div class="entry-org">Chuck E. Cheese &mdash; Methuen, MA</div>
+        <ul class="clean-list">
+          <li>Manage daily cash operations, sales tracking, and revenue reconciliation.</li>
+          <li>Train and lead team members while coordinating staffing based on operational needs.</li>
+          <li>Support inventory, food safety, service efficiency, and high-volume event operations.</li>
+          <li>Train and coaching cashiers on sales techniques, including Fun Pass enrollment and upselling.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">Assistant Manager</h3>
+          <span class="entry-date">Jul 2020 &ndash; Oct 2022</span>
+        </div>
+        <div class="entry-org">Destiny Nails &mdash; Harlem, NY</div>
+        <ul class="clean-list">
+          <li>Purchased, tracked, and managed inventory to maintain supply levels and control costs.</li>
+          <li>Managed payroll using Excel, calculating hours, commissions, and weekly pay.</li>
+          <li>Served as English/Spanish translator for technicians and clients.</li>
+          <li>Oversaw daily operations including customer service, staff coordination, and workflow.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">E Board Member-Secretary</h3>
+          <span class="entry-date">Jan 2026 &ndash; Present</span>
+        </div>
+        <div class="entry-org">Business Analytics Society &amp; Real Estate Network Association &mdash; University of Massachusetts Lowell</div>
+        <ul class="clean-list">
+          <li>Coordinate meetings, communications, and organizational records while supporting events and member engagement.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-grid">
+        <span class="skill-tag">Customer Service &amp; Team Leadership</span>
+        <span class="skill-tag">Cash Handling &amp; POS Systems</span>
+        <span class="skill-tag">Inventory &amp; Merchandise Tracking</span>
+        <span class="skill-tag">Event &amp; Floor Coordination</span>
+        <span class="skill-tag">Microsoft Excel (formulas, payroll tracking, basic reporting)</span>
+        <span class="skill-tag">Time Management &amp; Multitasking</span>
+        <span class="skill-tag">Bilingual: English &amp; Spanish</span>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">University of Massachusetts Lowell &mdash; Lowell, MA</h3>
+          <span class="entry-date">Jan 2026 &ndash; Present</span>
+        </div>
+        <div class="entry-org">Bachelor of Science in Business Administration</div>
+        <div class="entry-meta">Concentration: Business Analytics &amp; Operations</div>
+        <div class="entry-meta">Expected Graduation: May 2028</div>
+        <div class="entry-meta">Dean's List: Spring 2026</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">Middlesex Community College &mdash; Lowell, MA</h3>
+          <span class="entry-date">Jan 2023 &ndash; Dec 2025</span>
+        </div>
+        <div class="entry-org">Associate of Science in Business Administration</div>
+        <div class="entry-meta">Dean's List: Fall 2025</div>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <h3 class="entry-role">Bayside High School &mdash; Bayside, NY</h3>
+          <span class="entry-date">Graduated June 2022</span>
+        </div>
+        <div class="entry-org">High School Diploma</div>
+      </article>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests">
+      <h2 class="section-title">Interests</h2>
+      <p></p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <ul class="contact-list">
+        <li>
+          <span class="contact-label">Email:</span>
+          <a href="mailto:Haily.roque@gmail.com">Haily.roque@gmail.com</a>
+        </li>
+        <li>
+          <span class="contact-label">LinkedIn:</span>
+          <a href="https://linkedin.com/in/hailyroque" target="_blank" rel="noopener noreferrer">linkedin.com/in/hailyroque</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
